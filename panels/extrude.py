@@ -304,6 +304,11 @@ class Panel(ScreenPanel):
             else:
                 self._screen._send_action(widget, "printer.gcode.script",
                                           {"script": f"LOAD_FILAMENT SPEED={self.speed * 60}"})
+                self._screen._confirm_send_action(
+                    None,
+                    _("Do you want to load a new spool using Spoolman?"),
+                    self.show_panel("spoolman")
+                )
 
     def enable_disable_fs(self, switch, gparams, name, x):
         if switch.get_active():
